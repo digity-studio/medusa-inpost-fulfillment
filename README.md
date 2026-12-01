@@ -350,6 +350,8 @@ So before creating a shipment, the plugin looks for one that already exists for 
 - **A shipment is found:** the fulfillment fails with a `duplicate_error` that names the shipment ID and status and points to `duplicateCheck: false`. Buy or cancel that shipment in [InPost Manager](https://manager.paczkomaty.pl) instead of creating another one. The plugin does not reuse it on its own.
 - **The lookup fails** (timeout, API error, more than 10 pages): the fulfillment fails too, and no shipment is created.
 
+The check is best effort. ShipX adds a new shipment to its list a few seconds after creating it (about 5 seconds on the sandbox), so a retry within that window does not see the first shipment and creates a second one. A manual retry after a timeout usually comes later than that.
+
 The check also refuses a new shipment in these cases, as long as the earlier shipment for the order is not final:
 
 - **One order in several InPost shipments.** Partial fulfillments share the order's `reference`, so each one after the first is seen as a duplicate.
