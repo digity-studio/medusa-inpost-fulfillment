@@ -1,6 +1,6 @@
 {
   "name": "medusa-inpost-fulfillment",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "InPost fulfillment provider for MedusaJS v2 - Paczkomat locker and courier integration via ShipX API",
   "license": "MIT",
   "author": "Michał Bystryk (https://digity.studio/)",
